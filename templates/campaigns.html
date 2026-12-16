@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Campaigns | AI Marketing Agency</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>AI Marketing Agency</h2>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('generator') }}">Create Campaign</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="dashboard">
+    <h1>My Campaigns</h1>
+    <p>Manage your marketing campaigns in one place.</p>
+
+    {% if campaigns %}
+        {% for campaign in campaigns %}
+            <div class="campaign-item">
+                <h3>{{ campaign.title }}</h3>
+                <p>Platform: {{ campaign.platform }}</p>
+                <p>{{ campaign.content }}</p>
+                <p>Created: {{ campaign.created_at }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="dashboard-card">
+            <h3>No campaigns yet</h3>
+            <p>Your saved campaigns will appear here.</p>
+            <a href="{{ url_for('generator') }}">Create Your First Campaign</a>
+        </div>
+    {% endif %}
+</main>
+
+</body>
+</html>
