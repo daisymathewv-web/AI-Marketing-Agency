@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Content Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>AI Marketing Agency</h2>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<main class="generator-container">
+    <h1>AI Content Generator</h1>
+    <p>Create marketing content for your business.</p>
+
+    <form method="POST">
+
+        <label>Business Name</label>
+        <input type="text" name="business" placeholder="Enter business name" required>
+
+        <label>Social Media Platform</label>
+        <select name="platform" required>
+            <option value="">Select platform</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="TikTok">TikTok</option>
+        </select>
+
+        <label>Content Topic</label>
+        <input type="text" name="topic" placeholder="Example: New product launch" required>
+
+        <label>Writing Tone</label>
+        <select name="tone" required>
+            <option value="">Select tone</option>
+            <option value="Professional">Professional</option>
+            <option value="Friendly">Friendly</option>
+            <option value="Creative">Creative</option>
+            <option value="Funny">Funny</option>
+        </select>
+
+        <button type="submit">Generate Content</button>
+    </form>
+
+    {% if generated_content %}
+        <div class="generated-content">
+            <h2>Your Generated Content</h2>
+            <p>{{ generated_content }}</p>
+        </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>
